@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aung Pann Tine (Education Center) — Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Admin Passcode Lock Screen -->
+  <div class="auth-gate" id="authGate">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <svg viewBox="0 0 64 64" width="56" height="56">
+          <circle cx="24" cy="24" r="15" fill="rgba(56, 189, 248, 0.25)" stroke="#38BDF8" stroke-width="2.4" />
+          <circle cx="40" cy="24" r="15" fill="rgba(45, 212, 191, 0.25)" stroke="#2DD4BF" stroke-width="2.4" />
+          <circle cx="32" cy="39" r="15" fill="rgba(251, 191, 36, 0.25)" stroke="#FBBF24" stroke-width="2.4" />
+          <text x="20" y="27" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">A</text>
+          <text x="44" y="27" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">P</text>
+          <text x="32" y="44" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">T</text>
+        </svg>
+      </div>
+      <h1 class="auth-title">Aung Pann Tine</h1>
+      <p class="auth-sub">အောင်ပန်းတိုင် ပညာရေးစင်တာ — Admin Portal</p>
+      <form id="authForm" class="auth-form">
+        <label for="authPassInput">Admin Passcode ထည့်ပါ</label>
+        <input type="password" id="authPassInput" class="input" placeholder="Passcode ရိုက်ထည့်ပါ..." autocomplete="current-password" required />
+        <div class="auth-error" id="authError"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">ဝင်ရောက်မည် (Unlock)</button>
+      </form>
+      <p class="auth-hint" id="authHint">မူလ Passcode: <strong>apt2026</strong> (ဝင်ပြီးနောက် စနစ်ပြင်ဆင်ရန် တွင် ပြောင်းနိုင်ပါသည်)</p>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44">
+            <circle cx="24" cy="24" r="15" fill="rgba(56, 189, 248, 0.22)" stroke="#38BDF8" stroke-width="2.4" />
+            <circle cx="40" cy="24" r="15" fill="rgba(45, 212, 191, 0.22)" stroke="#2DD4BF" stroke-width="2.4" />
+            <circle cx="32" cy="39" r="15" fill="rgba(251, 191, 36, 0.22)" stroke="#FBBF24" stroke-width="2.4" />
+            <text x="20" y="27" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">A</text>
+            <text x="44" y="27" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">P</text>
+            <text x="32" y="44" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">T</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name" id="sidebarCenterName">Aung Pann Tine</div>
+          <div class="brand-sub" id="sidebarCenterSub">အောင်ပန်းတိုင် ပညာရေးစင်တာ</div>
+        </div>
+      </div>
+
+      <!-- Academic Year Selector inside Sidebar -->
+      <div class="sidebar-year-box">
+        <label class="year-label" for="globalYearSelect">ပညာသင်နှစ် (Academic Year)</label>
+        <div class="year-select-row">
+          <select id="globalYearSelect" class="year-select"></select>
+          <button class="btn-icon-sm" id="quickAddYearBtn" title="ပညာသင်နှစ်အသစ် ထည့်မည်">+</button>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon" data-icon="dashboard"></span>
+          <span class="nav-label">
+            <strong>ပင်မစာမျက်နှာ</strong>
+            <small>Dashboard</small>
+          </span>
+        </button>
+        <button class="nav-item" data-view="students">
+          <span class="nav-icon" data-icon="students"></span>
+          <span class="nav-label">
+            <strong>ကျောင်းသား/သူများ</strong>
+            <small>Student Profiles</small>
+          </span>
+          <span class="nav-badge" id="navStudentCount">0</span>
+        </button>
+        <button class="nav-item" data-view="fees">
+          <span class="nav-icon" data-icon="calculator"></span>
+          <span class="nav-label">
+            <strong>သင်တန်းကြေးနှင့် တွက်ချက်စက်</strong>
+            <small>Tuition & Fee Calculator</small>
+          </span>
+        </button>
+        <button class="nav-item" data-view="payroll">
+          <span class="nav-icon" data-icon="wallet"></span>
+          <span class="nav-label">
+            <strong>လစာနှင့် အသုံးစရိတ်</strong>
+            <small>Payroll & Expenses</small>
+          </span>
+        </button>
+        <button class="nav-item" data-view="marks">
+          <span class="nav-icon" data-icon="marks"></span>
+          <span class="nav-label">
+            <strong>အမှတ်စာရင်း</strong>
+            <small>Exam Marks & Gradebook</small>
+          </span>
+        </button>
+        <button class="nav-item" data-view="progress">
+          <span class="nav-icon" data-icon="progress"></span>
+          <span class="nav-label">
+            <strong>တိုးတက်မှု အခြေအနေ</strong>
+            <small>Progress Tracking</small>
+          </span>
+        </button>
+        <button class="nav-item" data-view="timetable">
+          <span class="nav-icon" data-icon="calendar"></span>
+          <span class="nav-label">
+            <strong>စာသင်ချိန်ဇယား</strong>
+            <small>Class Timetable</small>
+          </span>
+        </button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon" data-icon="settings"></span>
+          <span class="nav-label">
+            <strong>စနစ်ပြင်ဆင်ရန်</strong>
+            <small>Customize & Backup</small>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="save-indicator" id="saveIndicator">
+          <span class="dot"></span>
+          <span>အလိုအလျောက် သိမ်းဆည်းပြီး</span>
+        </div>
+        <div class="sidebar-footer-actions" style="display:flex;gap:6px;">
+          <button class="btn-ghost-light" id="sidebarBackupBtn" title="Backup JSON">Backup</button>
+          <button class="btn-ghost-light" id="sidebarLockBtn" title="Lock Screen">လော့ခ်ချ</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">ပင်မစာမျက်နှာ</h1>
+            <p class="page-subtitle" id="pageSubtitle">Aung Pann Tine (Education Center) — 2026-2027 ပညာသင်နှစ်</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="global-search-box">
+            <span class="search-icon" data-icon="search"></span>
+            <input type="text" id="globalSearchInput" placeholder="ကျောင်းသား၊ ဆရာ ရှာဖွေရန်..." />
+          </div>
+          <button class="btn btn-primary btn-sm" id="topbarQuickAddBtn">
+            <span>+ ကျောင်းသားအသစ်</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainContent">
+        <!-- Dynamic view renders here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Container -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalTitle">Modal</h2>
+          <p class="modal-subtitle" id="modalSubtitle"></p>
+        </div>
+        <button class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Hidden Print Area -->
+  <div class="print-area" id="printArea"></div>
+
+  <!-- Hidden File Input for JSON Import -->
+  <input type="file" id="jsonImportInput" accept=".json" style="display:none" />
+
+  <!-- Scripts (Classic script tags so double-clicking index.html via file:// works seamlessly!) -->
+  <script src="js/defaultData.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
